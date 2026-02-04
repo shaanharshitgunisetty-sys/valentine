@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Valentine Page</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(-45deg, #ff6b9d, #c44569, #ff8a9b, #e8a0bf, #ff6b9d);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: white;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            color: #333;
+            width: 320px;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        h1 { margin-top: 0; color: #c44569; margin-bottom: 30px; width: 100%; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #c44569; font-size: 1.2rem; margin-bottom: 15px; }
+        p { margin-bottom: 20px; color: #666; font-size: 0.9rem; }
+        img { 
+            border: 8px solid white; 
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 200px;
+            height: 200px;
+        }
+        .link-text {
+            word-break: break-all;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #c44569;
+            font-size: 0.85rem;
+            padding: 10px;
+            background: rgba(196, 69, 105, 0.1);
+            border-radius: 8px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        .badge-global { background: #e3f2fd; color: #1565c0; }
+        .badge-local { background: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>Scan to Open 💕</h1>
+    
+    <div class="container">
+        <!-- Option 1: Global (Internet) -->
+        <div class="card">
+            <span class="badge badge-global">Option 1: Any Network 🌍</span>
+            <h2>Global Link</h2>
+            <p>Works on Mobile Data & Wi-Fi.<br>No password required.</p>
+            
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://068998fa2066d9.lhr.life/index.html" alt="Global QR Code">
+            
+            <div class="link-text">https://068998fa2066d9.lhr.life/index.html</div>
+            <p style="font-size: 0.8em; color: #888; margin-top: 10px;">(Expires when you close this app)</p>
+        </div>
+
+        <!-- Option 2: Local (Wi-Fi) -->
+        <div class="card">
+            <span class="badge badge-local">Option 2: Same Wi-Fi 🏠</span>
+            <h2>Local Link</h2>
+            <p>Works ONLY if phone is on the<br>same Wi-Fi as this PC.</p>
+            
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=http://10.30.131.226:8000/index.html" alt="Local QR Code">
+            
+            <div class="link-text">http://10.30.131.226:8000/index.html</div>
+            <p style="font-size: 0.8em; color: #888; margin-top: 10px;">(Permanent while PC is running)</p>
+        </div>
+    </div>
+</body>
+</html>
